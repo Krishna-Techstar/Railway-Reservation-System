@@ -1,0 +1,44 @@
+CREATE DATABASE railway;
+USE railway;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  phone VARCHAR(20),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE trains (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  train_number VARCHAR(20) NOT NULL UNIQUE,
+  name VARCHAR(150) NOT NULL,
+  source VARCHAR(100) NOT NULL,
+  destination VARCHAR(100) NOT NULL,
+  departure_time TIME NOT NULL,
+  arrival_time TIME NOT NULL,
+  total_seats INT NOT NULL
+);
+
+CREATE TABLE availability (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  train_id INT NOT NULL,
+  travel_date DATE NOT NULL,
+  available_seats INT NOT NULL,
+  UNIQUE(train_id, travel_date),
+  FOREIGN KEY (train_id) REFERENCES trains(id) ON DELETE CASCADE
+);
+
+CREATE TABLE bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  train_id INT NOT NULL,
+  travel_date DATE NOT NULL,
+  passengers INT NOT NULL,
+  class VARCHAR(50) NOT NULL,
+  booking_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  status ENUM('CONFIRMED','CANCELLED') DEFAULT 'CONFIRMED',
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (train_id) REFERENCES trains(id) ON DELETE CASCADE
+);

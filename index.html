@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railway Reservation System</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+  <div class="max-w-3xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-10">
+    <h1 class="text-2xl font-bold text-center mb-6">Railway Reservation System</h1>
+    
+    <form id="reservationForm" class="space-y-4">
+      <div>
+        <label class="block font-medium">Passenger Name</label>
+        <input type="text" id="name" class="w-full p-2 border rounded" required>
+      </div>
+      <div>
+        <label class="block font-medium">Train Number</label>
+        <input type="text" id="trainNo" class="w-full p-2 border rounded" required>
+      </div>
+      <div>
+        <label class="block font-medium">From</label>
+        <input type="text" id="from" class="w-full p-2 border rounded" required>
+      </div>
+      <div>
+        <label class="block font-medium">To</label>
+        <input type="text" id="to" class="w-full p-2 border rounded" required>
+      </div>
+      <div>
+        <label class="block font-medium">Date of Journey</label>
+        <input type="date" id="date" class="w-full p-2 border rounded" required>
+      </div>
+      <div>
+        <label class="block font-medium">Class</label>
+        <select id="classType" class="w-full p-2 border rounded" required>
+          <option value="Sleeper">Sleeper</option>
+          <option value="AC 3 Tier">AC 3 Tier</option>
+          <option value="AC 2 Tier">AC 2 Tier</option>
+          <option value="First Class">First Class</option>
+        </select>
+      </div>
+      <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Book Ticket</button>
+    </form>
+
+    <div id="ticket" class="mt-6 hidden bg-green-100 p-4 rounded">
+      <h2 class="text-xl font-bold">Ticket Details</h2>
+      <p id="ticketDetails" class="mt-2"></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("reservationForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const trainNo = document.getElementById("trainNo").value;
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      const date = document.getElementById("date").value;
+      const classType = document.getElementById("classType").value;
+
+      document.getElementById("ticket").classList.remove("hidden");
+      document.getElementById("ticketDetails").innerHTML = `
+        <strong>Passenger:</strong> ${name} <br>
+        <strong>Train No:</strong> ${trainNo} <br>
+        <strong>From:</strong> ${from} → <strong>To:</strong> ${to} <br>
+        <strong>Date:</strong> ${date} <br>
+        <strong>Class:</strong> ${classType} <br>
+        <strong>Status:</strong> Confirmed
+      `;
+    });
+  </script>
+</body>
+</html>
